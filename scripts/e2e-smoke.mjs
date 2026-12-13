@@ -8,7 +8,6 @@
  * Usage: node scripts/e2e-smoke.mjs   (requires `npm run build` first)
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
