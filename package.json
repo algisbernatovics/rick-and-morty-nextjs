@@ -12,7 +12,7 @@
     "smoke": "node scripts/e2e-smoke.mjs",
     "generate:data": "node scripts/generate-rick-and-morty-data.mjs",
     "build:search-index": "node scripts/build-search-index.mjs",
-    "prebuild": "npm run generate:data && npm run build:search-index",
+    "prebuild": "npm run build:search-index",
     "postbuild": "node scripts/copy-google-verification.mjs"
   },
   "dependencies": {
