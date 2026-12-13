@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — Stitch redesign (2026-12-13).
+ * Dark, low-chrome: depth comes from surface tint, not borders or shadows.
+ * Hairlines (outline-variant) are reserved for row separators, section
+ * dividers, the nav bar and focus rings.
+ */
+:root {
+  --background: #0a0b0f;
+  --foreground: #e3e2e8;
+
+  --primary: #b2eb65;
+  --secondary: #5de6ff;
+  --accent: #97ce4c;
+
+  --card: #17181e;
+  --card-foreground: #e3e2e8;
+
+  --muted: #8d937f;
+  --muted-foreground: #94939b;
+
+  --surface-container-lowest: #0d0e12;
+  --surface-container-low: #16171c;
+  --surface-container: #1c1d24;
+  --surface-container-high: #25262e;
+  --surface-container-highest: #2f303a;
+
+  --surface-glass: var(--surface-container-low);
+  --surface-glass-strong: var(--surface-container);
+  --surface-hover: var(--surface-container-high);
+
+  --border-subtle: #262832;
+  --border-strong: #3a3c46;
+
+  --text-strong: #e3e2e8;
+  --text-soft: #abaab0;
+  --text-inverse: #0a0b0f;
+
+  --status-alive: #97ce4c;
+  --status-dead: #ff897d;
+  --status-unknown: #919096;
+
+  --ring-primary: rgba(178, 235, 101, 0.55);
+  --ring-secondary: rgba(93, 230, 255, 0.55);
+
+  --shadow-primary: none;
+  --shadow-secondary: none;
+  --shadow-card: none;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface-glass: var(--surface-glass);
+  --color-surface-glass-strong: var(--surface-glass-strong);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface: var(--surface-container);
+  --color-surface-high: var(--surface-container-high);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-text-strong: var(--text-strong);
+  --color-text-soft: var(--text-soft);
+  --color-text-inverse: var(--text-inverse);
+  --color-status-alive: var(--status-alive);
+  --color-status-dead: var(--status-dead);
+  --color-status-unknown: var(--status-unknown);
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-redhat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--ring-primary);
+  color: var(--text-strong);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Cards: tint, not borders. No blur, no drop shadow, no lift. */
+.panel {
+  background: var(--card);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.panel-interactive {
+  transition: background-color 100ms ease-out;
+}
+
+.panel-interactive:hover {
+  background: var(--surface-container);
+  transform: none;
+  border-color: transparent;
+}
+
+/* Hairline used for row separators, section dividers and the nav bar. */
+.hairline {
+  border-color: var(--border-subtle);
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Legacy micro-label: kept for compatibility, restyled as a quiet label. */
+.eyebrow {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Small caps label used for section meta (one style only). */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .panel-interactive:hover {
+    transform: none;
+  }
+}
