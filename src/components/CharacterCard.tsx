@@ -36,6 +36,12 @@ export function CharacterCard({ character, headingLevel = "h2" }: CharacterCardP
       data-testid="character-card"
       className="group relative flex gap-3 rounded-[8px] px-1 py-3 transition-colors hover:bg-surface-low sm:flex-col sm:rounded-[12px] sm:bg-surface-low sm:p-3 sm:hover:bg-surface"
     >
+      <Link
+        href={href}
+        aria-label={`${character.name} — character guide`}
+        className="focus-ring absolute inset-0 z-10 rounded-[8px] sm:rounded-[12px]"
+      />
+
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[8px] bg-surface-high sm:aspect-square sm:h-auto sm:w-full">
         <SafeImage
           src={character.image}
@@ -52,9 +58,7 @@ export function CharacterCard({ character, headingLevel = "h2" }: CharacterCardP
             data-testid="card-name"
             className="truncate text-[16px] font-semibold leading-[22px] text-text-strong transition-colors group-hover:text-primary"
           >
-            <Link href={href} className="focus-ring rounded">
-              {character.name}
-            </Link>
+            {character.name}
           </Heading>
 
           <span className="flex shrink-0 items-center gap-1.5 sm:hidden">

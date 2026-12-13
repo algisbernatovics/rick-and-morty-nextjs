@@ -11,7 +11,7 @@ export function EpisodeRow({ episode }: EpisodeRowProps) {
     <Link
       href={`/episode/${episode.id}/`}
       aria-label={`View ${episode.name} episode guide`}
-      className="focus-ring group flex items-baseline gap-3 rounded py-2.5 transition-colors hover:bg-surface-low"
+      className="focus-ring group -mx-2 flex items-baseline gap-3 rounded px-2 py-2.5 transition-colors hover:bg-surface-low"
     >
       <span className="mono w-16 shrink-0 text-xs font-medium text-secondary">{episode.episode}</span>
       <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-text-strong transition-colors group-hover:text-primary">
