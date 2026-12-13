@@ -79,16 +79,27 @@ try {
 
   // 2. Live search narrows the list without pressing Enter
   await page.fill('input[type="search"]', "rick");
+  // Wait for a settled "x–y of N" count, not the transient "Filtering" label.
   await page.waitForFunction(
-    () => !document.querySelector("form p.mono")?.textContent?.includes("826"),
-    { timeout: 10000 }
+    () => {
+      const text = document.querySelector("form p.mono")?.textContent ?? "";
+      return /of \d+/.test(text) && !text.includes("826");
+    },
+    { timeout: 15000 }
   );
   const countText = (await page.locator("form p.mono").first().textContent()) ?? "";
   check("search narrows results", /of \d+/.test(countText) && !countText.includes("826"), countText);
 
   // 3. Facet filter applies on top of the query
   await page.selectOption('select[id$="status-select"]', "dead");
-  await page.waitForTimeout(600);
+  await page.waitForFunction(
+    (previous) => {
+      const text = document.querySelector("form p.mono")?.textContent ?? "";
+      return /of \d+/.test(text) && text !== previous;
+    },
+    countText,
+    { timeout: 15000 }
+  );
   const filtered = (await page.locator("form p.mono").first().textContent()) ?? "";
   check("status facet narrows further", filtered !== countText, filtered);
 
