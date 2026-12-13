@@ -16,23 +16,33 @@ It is also the rewrite of an earlier [PHP MVC version](https://github.com/algisb
 
 ## Numbers
 
-Measured on the production export (Lighthouse 12, mobile preset, gzipped static server):
+Measured on the **deployed site** with Lighthouse 12, mobile preset, **median of three runs** (13 Dec 2026). The range in brackets is the run-to-run spread — single-run Lighthouse scores move by a few points.
 
 | | Home (list) | Character (detail) |
 |---|---|---|
-| Performance | **95** | **93** |
+| Performance | **89** (84–93) | **90** (81–94) |
 | Accessibility | **100** | **100** |
 | Best practices | **100** | **100** |
 | SEO | **100** | **100** |
-| LCP / CLS | 2.8 s / 0 | — |
-| HTML (gzipped) | 82 KB → **10 KB** | 75 KB → **9 KB** |
+| FCP / LCP | 0.9 s / 2.3 s | 0.9 s / 2.5 s |
+| TBT / CLS | 274 ms / 0 | 320 ms / 0 |
 
-| Export | Value |
+Reproduce:
+
+```bash
+npx lighthouse https://rickmorty-hub.vercel.app/ \
+  --only-categories=performance,accessibility,best-practices,seo
+```
+
+Static export, measured locally:
+
+| | Value |
 |---|---|
 | Pages | 1,058 HTML files · 1,056 sitemap URLs |
+| List page | 82 KB HTML → **10 KB gzipped** |
+| Detail page | 75 KB HTML → **9 KB gzipped** |
 | Search index | 289 KB raw → **23 KB gzipped**, fetched on first search only |
-| Unit tests | 20 |
-| Smoke checks | 9 (real browser, in CI) |
+| Tests | 20 unit tests · 9 browser smoke checks, both gating CI |
 
 ## Architecture
 
