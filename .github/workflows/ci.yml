@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Lint, types, unit tests, build, smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Static export
+        run: npm run build
+
+      - name: Export sanity
+        run: |
+          test -f out/index.html
+          test -f out/sitemap.xml
+          test -f out/data/search-index.json
+          test -f out/opengraph-image.png
+          pages=$(find out -name "index.html" | wc -l)
+          echo "exported pages: $pages"
+          test "$pages" -gt 1000
+
+      - uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: End-to-end smoke
+        run: npm run smoke
