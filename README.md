@@ -39,9 +39,9 @@ Static export, measured locally:
 | | Value |
 |---|---|
 | Pages | 1,058 HTML files · 1,056 sitemap URLs |
-| List page | 82 KB HTML → **10 KB gzipped** |
+| List page | 84 KiB HTML → **10 KiB gzipped** |
 | Detail page | 75 KB HTML → **9 KB gzipped** |
-| Search index | 289 KB raw → **23 KB gzipped**, fetched on first search only |
+| Search index | 290 KiB raw → **22 KiB gzipped**, fetched on first search only |
 | Tests | 20 unit tests · 9 browser smoke checks, both gating CI |
 
 ## Architecture
