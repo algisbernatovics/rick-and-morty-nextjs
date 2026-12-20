@@ -20,6 +20,7 @@ function getStaticRoutes(): MetadataRoute.Sitemap {
     { url: getAbsoluteUrl("/episodes"), lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: getAbsoluteUrl("/locations"), lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: getAbsoluteUrl("/about"), lastModified, changeFrequency: "monthly", priority: 0.5 },
+    { url: getAbsoluteUrl("/privacy"), lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
 

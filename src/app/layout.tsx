@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Red_Hat_Text } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { getMetadataBase, getSiteDescription, getSiteName } from "@/lib/seo";
@@ -59,22 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${instrument.variable} ${redHat.variable} font-sans antialiased`}>
-        {gaMeasurementId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', ${JSON.stringify(gaMeasurementId)});
-              `}
-            </Script>
-          </>
-        ) : null}
+        <AnalyticsConsent measurementId={gaMeasurementId} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-black"
@@ -85,7 +70,7 @@ export default function RootLayout({
         <main id="main-content" className="min-h-screen bg-background">
           {children}
         </main>
-        <Footer />
+        <Footer analyticsEnabled={Boolean(gaMeasurementId)} />
       </body>
     </html>
   );

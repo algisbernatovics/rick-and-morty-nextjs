@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { getSiteName } from "@/lib/seo";
 import { getAllCharacters, getAllEpisodes, getAllLocations } from "@/lib/static-data";
 
@@ -7,9 +8,10 @@ const footerLinks = [
   { href: "/episodes/", label: "Episodes" },
   { href: "/locations/", label: "Locations" },
   { href: "/about/", label: "About" },
+  { href: "/privacy/", label: "Privacy" },
 ];
 
-export function Footer() {
+export function Footer({ analyticsEnabled = true }: { analyticsEnabled?: boolean }) {
   const counts = `${getAllCharacters().length} characters, ${getAllEpisodes().length} episodes, ${getAllLocations().length} locations`;
 
   return (
@@ -41,6 +43,11 @@ export function Footer() {
                 GitHub
               </a>
             </li>
+            {analyticsEnabled ? (
+              <li>
+                <CookieSettingsButton className="focus-ring rounded text-xs font-medium text-text-soft transition-colors hover:text-primary" />
+              </li>
+            ) : null}
           </ul>
         </nav>
       </div>
